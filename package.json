@@ -1,0 +1,19 @@
+{
+  "name": "gato-depto",
+  "version": "1.0.0",
+  "description": "Juego en tercera persona: un gato haciendo travesuras en un departamento escaneado en 3D",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=esm --target=es2022 --minify --outfile=game.js",
+    "dev": "esbuild src/main.js --bundle --format=esm --target=es2022 --sourcemap --outfile=game.js --servedir=. --watch"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0",
+    "three-mesh-bvh": "^0.8.3"
+  },
+  "private": true,
+  "type": "module"
+}

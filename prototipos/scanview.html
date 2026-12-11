@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222;overflow:hidden}canvas{display:block}
+.l{position:fixed;color:#fff;font:600 15px sans-serif;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:6px}</style></head>
+<body>
+<div class="l" style="left:8px;top:8px">Planta (desde arriba)</div>
+<div class="l" style="left:calc(50% + 8px);top:8px">Vista 3/4</div>
+<div class="l" style="left:8px;top:calc(50% + 8px)">Interior, altura persona</div>
+<div class="l" style="left:calc(50% + 8px);top:calc(50% + 8px)">Interior, altura gato</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.setScissorTest(true);
+r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a2a2e');
+const gltf = await new GLTFLoader().loadAsync('./assets/estudio.glb');
+gltf.scene.traverse(o => { if (o.isMesh) { const m = o.material; o.material = new THREE.MeshBasicMaterial({ map: m.map, side: THREE.DoubleSide }); } });
+scene.add(gltf.scene);
+const grid = new THREE.GridHelper(6, 12, '#ff5555', '#888888'); grid.position.y = 0.01; scene.add(grid);
+const axes = new THREE.AxesHelper(1.0); axes.position.y = 0.02; scene.add(axes);
+const box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3());
+console.log('bounds', JSON.stringify({ min: box.min, max: box.max }));
+const p = new URLSearchParams(location.search);
+const num = (k, d) => p.has(k) ? p.get(k).split(',').map(Number) : d;
+function view(i, cam) { const x = (i % 2) * W / 2, y = (1 - Math.floor(i / 2)) * H / 2; r.setViewport(x, y, W / 2, H / 2); r.setScissor(x, y, W / 2, H / 2); cam.aspect = (W / 2) / (H / 2); cam.updateProjectionMatrix(); r.render(scene, cam); }
+const top = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+top.position.set(0, 7, 0.001); top.lookAt(0, 0, 0);
+const iso = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+const [ix, iy, iz] = num('iso', [c.x + s.x * 1.3, box.max.y + s.y * 1.2, c.z + s.z * 1.3]); iso.position.set(ix, iy, iz); iso.lookAt(c);
+const in1 = new THREE.PerspectiveCamera(75, 1, 0.01, 100);
+const [ax, ay, az, bx, by, bz] = num('in', [c.x, box.min.y + s.y * 0.75, box.max.z - 0.15, c.x, box.min.y + s.y * 0.5, box.min.z]); in1.position.set(ax, ay, az); in1.lookAt(bx, by, bz);
+const in2 = new THREE.PerspectiveCamera(75, 1, 0.01, 100);
+const [cx2, cy2, cz2, dx, dy, dz] = num('cat', [c.x, box.min.y + s.y * 0.15, c.z + s.z * 0.2, c.x, box.min.y + s.y * 0.2, box.min.z]); in2.position.set(cx2, cy2, cz2); in2.lookAt(dx, dy, dz);
+view(0, top); view(1, iso); view(2, in1); view(3, in2);
+requestAnimationFrame(() => window.__ready = true);
+</script></body></html>

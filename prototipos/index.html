@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gato en casa</title>
+<style>
+@font-face{font-family:'Nunito';font-weight:600;src:url('./node_modules/@fontsource/nunito/files/nunito-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;src:url('./node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;src:url('./node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:900;src:url('./node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2') format('woff2')}
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 52%,transparent 60%,rgba(12,8,4,.42) 100%)}
+.hud{position:fixed;inset:0;pointer-events:none;color:#fff;font-family:'Nunito',sans-serif;-webkit-font-smoothing:antialiased}
+.glass{background:linear-gradient(180deg,rgba(22,20,28,.70),rgba(22,20,28,.52));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+.mission{position:absolute;left:26px;top:24px;width:318px;padding:15px 18px 12px;border-radius:18px}
+.kicker{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#ffc861;font-weight:800}
+.title{font-size:25px;font-weight:900;margin:1px 0 9px;letter-spacing:-.01em}
+.mission ul{list-style:none;margin:0;padding:0}
+.mission li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700;padding:5px 0;color:rgba(255,255,255,.9)}
+.box{width:18px;height:18px;border-radius:6px;border:2px solid rgba(255,255,255,.5);flex:none;display:grid;place-items:center;box-sizing:border-box}
+.mission li.done{color:rgba(255,255,255,.42);text-decoration:line-through}
+.mission li.done .box{background:#7fd893;border-color:#7fd893}
+.mission li.active .box{border-color:#ffc861;box-shadow:0 0 0 4px rgba(255,200,97,.22)}
+.mission li.active{color:#fff}
+
+.status{position:absolute;right:26px;top:24px;display:flex;gap:12px;align-items:stretch}
+.chip{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:16px;font-weight:900;font-size:20px}
+.chip span{opacity:.55;font-weight:800;font-size:16px;margin-left:-4px}
+.noise{padding:10px 15px 12px;border-radius:16px;width:210px}
+.noise .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.noise em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:700;color:#9fe3b0;font-size:13px}
+.bar{margin-top:8px;height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:24%;border-radius:9px;background:linear-gradient(90deg,#7fd893,#c9e27a)}
+
+.map{position:absolute;left:26px;bottom:24px;width:226px;height:170px;border-radius:18px;padding:10px;box-sizing:border-box}
+.map svg{width:100%;height:100%;display:block}
+
+.controls{position:absolute;right:26px;bottom:26px;display:flex;gap:16px;align-items:center;font-weight:800;font-size:14px;padding:10px 16px;border-radius:16px}
+.controls div{display:flex;gap:7px;align-items:center;opacity:.92}
+.key{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;box-sizing:border-box;border-radius:8px;background:rgba(255,255,255,.92);color:#1d1b22;font-weight:900;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+
+#prompt{position:absolute;transform:translate(26px,-50%);display:flex;gap:9px;align-items:center;padding:7px 14px 7px 7px;border-radius:999px;font-weight:900;font-size:16px;white-space:nowrap;background:rgba(22,20,28,.78);border:1.5px solid rgba(255,200,97,.65);box-shadow:0 6px 24px rgba(0,0,0,.3),0 0 0 6px rgba(255,200,97,.12)}
+#prompt .key{background:#ffc861;height:28px;border-radius:999px;padding:0 11px}
+#prompt:after{content:'';position:absolute;left:-9px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-right-color:rgba(255,200,97,.75);border-left:0}
+
+.toast{position:absolute;left:50%;top:26px;transform:translateX(-50%);padding:9px 18px;border-radius:999px;font-weight:800;font-size:15px;display:flex;gap:9px;align-items:center}
+.toast b{color:#ffc861}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="vignette"></div>
+<div class="hud">
+  <div class="mission glass">
+    <div class="kicker">Misión 2 · Desayuno secreto</div>
+    <div class="title">El vaso rebelde</div>
+    <ul>
+      <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="#173d22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sal de tu cama sin hacer ruido</li>
+      <li class="active"><span class="box"></span>Sube a la mesa del comedor</li>
+      <li><span class="box"></span>Tira el vaso al suelo</li>
+    </ul>
+  </div>
+
+  <div class="toast glass"><svg width="18" height="18" viewBox="0 0 24 24"><g fill="#ffc861"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="6" r="2.2"/><circle cx="14.5" cy="6" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/></g></svg>+1 travesura: <b>arañaste el sofá</b></div>
+
+  <div class="status">
+    <div class="chip glass">
+      <svg width="30" height="20" viewBox="0 0 30 20"><path d="M2 10c4-6 12-8 18-4l6-4v16l-6-4c-6 4-14 2-18-4z" fill="#ffb15c"/><circle cx="8" cy="8.6" r="1.6" fill="#1d1b22"/><path d="M13 6.5c1.2 2 1.2 5 0 7" stroke="#e0883a" stroke-width="1.5" fill="none"/></svg>
+      <b>3</b><span>/ 12</span>
+    </div>
+    <div class="noise glass">
+      <div class="row"><span>Ruido</span><em>Todos duermen</em></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="map glass">
+    <svg viewBox="0 0 206 150">
+      <defs><radialGradient id="pulse"><stop offset="0" stop-color="#ffc861" stop-opacity=".9"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></defs>
+      <g fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="1.6">
+        <rect x="6" y="6" width="112" height="92" rx="3"/>
+        <rect x="118" y="6" width="82" height="54" rx="3"/>
+        <rect x="118" y="60" width="82" height="84" rx="3"/>
+        <rect x="6" y="98" width="54" height="46" rx="3"/>
+        <rect x="60" y="98" width="58" height="46" rx="3"/>
+      </g>
+      <g fill="rgba(255,255,255,.62)" font-family="Nunito" font-weight="800" font-size="9" letter-spacing=".05em">
+        <text x="12" y="19">SALÓN</text><text x="124" y="19">COCINA</text><text x="124" y="73">DORMITORIO</text><text x="12" y="111">BAÑO</text><text x="66" y="111">ENTRADA</text>
+      </g>
+      <rect x="56" y="30" width="30" height="18" rx="2" fill="rgba(255,255,255,.28)"/>
+      <circle cx="64" cy="40" r="13" fill="url(#pulse)"/>
+      <circle cx="64" cy="40" r="3.6" fill="#ffc861"/>
+      <g transform="translate(76 66) rotate(-12)"><path d="M0-9L7 7 0 3-7 7z" fill="#fff"/></g>
+    </svg>
+  </div>
+
+  <div class="controls glass">
+    <div><span class="key">WASD</span>Moverse</div>
+    <div><span class="key">E</span>Empujar</div>
+    <div><span class="key">Q</span>Maullar</div>
+  </div>
+
+  <div id="prompt"><span class="key">Espacio</span>Saltar a la mesa</div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
