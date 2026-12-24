@@ -1,0 +1,6 @@
+// Cloudflare publica el juego tal cual, sin servidor. Qué archivos salen a la web: .assetsignore
+{
+  "name": "cat-game",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}

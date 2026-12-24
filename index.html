@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17151c">
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Gato en casa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 4l7 6h8l7-6v15a11 10 0 0 1-22 0z' fill='%23ffc861'/%3E%3Ccircle cx='12' cy='17' r='2' fill='%231d1b22'/%3E%3Ccircle cx='20' cy='17' r='2' fill='%231d1b22'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Nunito';font-weight:700;src:url('nunito-700.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:900;src:url('nunito-900.woff2') format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#17151c;color:#fff;font-family:'Nunito',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:radial-gradient(ellipse 60% 46% at 50% 40%,#2b2632 0,#17151c 100%)}
+main{display:flex;align-items:center;justify-content:center;gap:26px 54px;flex-wrap:wrap;width:100%;max-width:760px}
+svg.gatera{width:min(230px,38vw);flex:none;display:block}
+.lado{width:min(330px,100%)}
+h1{font-size:38px;line-height:1;font-weight:900;letter-spacing:-.02em;margin:0 0 8px}
+h1 span{color:#ffc861}
+p{margin:0;font-size:15.5px;line-height:1.4;color:rgba(255,255,255,.72);font-weight:700}
+form{margin-top:18px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:rgba(255,255,255,.88)}
+.fila{display:flex;gap:9px}
+.campo{position:relative;flex:1;min-width:0}
+input{width:100%;height:50px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:700 17px 'Nunito',system-ui,sans-serif;padding:0 48px 0 15px;outline:none}
+input:focus{border-color:#ffc861;background:rgba(255,255,255,.1)}
+form.mal input{border-color:#ff8f7a}
+.ver{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;border-radius:11px;background:none;color:rgba(255,255,255,.7);display:grid;place-items:center;cursor:pointer}
+.ver:focus-visible,.entrar:focus-visible{outline:3px solid #ffc861;outline-offset:2px}
+.entrar{height:50px;padding:0 20px;border:0;border-radius:14px;background:#ffc861;color:#1d1b22;font:900 17px 'Nunito',system-ui,sans-serif;cursor:pointer}
+.entrar:disabled{opacity:.55;cursor:default}
+.aviso{min-height:42px;margin-top:11px;font-size:14.5px;color:rgba(255,255,255,.72)}
+.aviso.mal{color:#ffb3a3}
+.barra{height:8px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:9px}
+.barra i{display:block;height:100%;width:0;border-radius:9px;background:#ffc861;transition:width .2s linear}
+[hidden]{display:none!important}
+#tapa{transform-origin:115px 118px;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+#mira{transition:transform .22s ease-out}
+.parpado{transform-origin:center;transform-box:fill-box;transition:transform .12s}
+.cierra .parpado{transform:scaleY(.12)}
+.desconfia .parpado{transform:scaleY(.42)}
+@media (max-height:460px){svg.gatera{width:150px}h1{font-size:31px}form{margin-top:11px}.aviso{min-height:38px;margin-top:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="gatera" viewBox="0 0 230 250" aria-hidden="true">
+    <rect x="6" y="4" width="218" height="246" rx="10" fill="#3a3440"/><rect x="18" y="16" width="194" height="234" rx="5" fill="#4a4351"/>
+    <rect x="50" y="100" width="130" height="132" rx="16" fill="#2a2530"/><rect x="58" y="108" width="114" height="116" rx="11" fill="#0d0b11"/>
+    <g id="ojos"><g id="mira"><g class="parpado"><ellipse cx="94" cy="165" rx="15" ry="13" fill="#c9e265"/><ellipse id="p1" cx="94" cy="165" rx="4" ry="11" fill="#0d0b11"/><circle cx="98" cy="159" r="2.6" fill="#fff"/></g><g class="parpado"><ellipse cx="136" cy="165" rx="15" ry="13" fill="#c9e265"/><ellipse id="p2" cx="136" cy="165" rx="4" ry="11" fill="#0d0b11"/><circle cx="140" cy="159" r="2.6" fill="#fff"/></g></g></g>
+    <g id="tapa"><rect x="60" y="110" width="110" height="112" rx="10" fill="#cfe0ea" opacity=".10"/><path d="M72 124l26-2-34 60z" fill="#fff" opacity=".07"/><rect x="60" y="214" width="110" height="7" rx="3" fill="#fff" opacity=".13"/></g>
+    <circle cx="66" cy="104" r="2.4" fill="#8a8294"/><circle cx="164" cy="104" r="2.4" fill="#8a8294"/><circle cx="66" cy="228" r="2.4" fill="#8a8294"/><circle cx="164" cy="228" r="2.4" fill="#8a8294"/>
+    <rect x="86" y="56" width="58" height="9" rx="4.5" fill="#2a2530"/><rect x="92" y="59" width="46" height="3" rx="1.5" fill="#0d0b11"/>
+  </svg>
+  <div class="lado">
+    <h1>Gato <span>en casa</span></h1>
+    <p id="texto">La casa es privada. El gato solo abre a quien sabe la contraseña.</p>
+    <form id="f" autocomplete="on">
+      <input type="text" name="username" value="gato-en-casa" autocomplete="username" hidden>
+      <label for="c">Contraseña</label>
+      <div class="fila">
+        <div class="campo"><input id="c" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="aviso"><button type="button" class="ver" id="ver" aria-label="Mostrar la contraseña" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="tacha" d="M4 4l16 16"/></svg></button></div>
+        <button class="entrar" id="b">Entrar</button>
+      </div>
+    </form>
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+    <div class="barra" id="barra" hidden><i></i></div>
+  </div>
+</main>
+<script>
+const SELLO = {"sal":"Y6ieXRDrb/QhWtZU+zd0lg==","vueltas":1000000,"iv":"lT/ms45A2xyhoSNb","indice":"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"};
+const $ = (id) => document.getElementById(id), bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const aviso = (t, mal) => { $('aviso').textContent = t; $('aviso').classList.toggle('mal', !!mal); $('f').classList.toggle('mal', !!mal); $('ojos').classList.toggle('desconfia', !!mal); };
+// ---- el gato mira ----
+const mirar = (x, y) => { $('mira').style.transform = `translate(${x}px,${y}px)`; };
+const fin = new AbortController(); addEventListener('pointermove', (e) => { const r = $('ojos').getBoundingClientRect(), a = e.clientX - r.x - r.width / 2, b = e.clientY - r.y - r.height / 2, l = Math.hypot(a, b) || 1, k = Math.min(1, l / 160); mirar(a / l * 8 * k, b / l * 6 * k); }, { signal: fin.signal });
+$('c').addEventListener('input', () => { aviso(''); mirar(6 + Math.min(4, $('c').value.length * 0.4), 3); });
+const parpadeo = setInterval(() => { $('ojos').classList.add('cierra'); setTimeout(() => $('ojos')?.classList.remove('cierra'), 130); }, 3900);
+$('ver').addEventListener('click', () => { const v = $('c').type === 'password'; $('c').type = v ? 'text' : 'password'; $('ver').setAttribute('aria-pressed', v); $('ver').setAttribute('aria-label', v ? 'Ocultar la contraseña' : 'Mostrar la contraseña'); $('tacha').style.display = v ? 'none' : ''; $('c').focus(); });
+
+// ---- la llave sale de la contraseña; sin ella, los archivos son ruido ----
+const limpia = (s) => s.normalize('NFC').trim().toLowerCase();
+async function llaveDe(clave) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(limpia(clave)), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(SELLO.sal), iterations: SELLO.vueltas }, base, 256));
+}
+async function abrir(cruda, iv, datos) { const k = await crypto.subtle.importKey('raw', cruda, 'AES-GCM', false, ['decrypt']); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, k, datos)); }
+async function indice(cruda) { return JSON.parse(new TextDecoder().decode(await abrir(cruda, bytes(SELLO.iv), bytes(SELLO.indice)))); }
+
+async function traer(cruda, ind) {
+  $('f').hidden = true; $('barra').hidden = false; $('texto').textContent = 'Es de los nuestros. Pasa.'; aviso('Abriendo la puerta…'); $('tapa').style.transform = 'rotateX(68deg)';
+  const total = ind.trozos.reduce((a, t) => a + t.largo, 0), partes = []; let va = 0; const pinta = () => { $('barra').firstElementChild.style.width = (va / total * 100).toFixed(1) + '%'; };
+  for (const t of ind.trozos) {
+    let r; for (let intento = 0; ; intento++) { try { r = await fetch(t.archivo); if (!r.ok) throw new Error(r.status); break; } catch (e) { if (intento === 2) throw e; await new Promise((s) => setTimeout(s, 900)); } }
+    const lee = r.body?.getReader(), b = new Uint8Array(t.largo); let n = 0;
+    if (lee) for (;;) { const { done, value } = await lee.read(); if (done) break; b.set(value, n); n += value.length; va += value.length; pinta(); }
+    else { b.set(new Uint8Array(await r.arrayBuffer())); va += t.largo; pinta(); }
+    partes.push(await abrir(cruda, bytes(t.iv), b));
+  }
+  const todo = new Uint8Array(partes.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of partes) { todo.set(p, o); o += p.length; }
+  const saca = async (a) => { const b = todo.subarray(a.desde, a.desde + a.largo); return a.gzip ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : b.slice(); };
+  const url = {}; let pagina = ''; window.__niveles = {};
+  for (const a of ind.archivos) { const b = await saca(a); if (a.nombre === 'index.html') pagina = new TextDecoder().decode(b); else if (a.nombre.endsWith('.glb')) window.__niveles[a.nombre.replace(/^.*\/|\.glb$/g, '')] = b.buffer; else url[a.nombre] = URL.createObjectURL(new Blob([b], { type: a.tipo })); }
+  for (const n in url) pagina = pagina.split(n).join(url[n]);
+  clearInterval(parpadeo); fin.abort(); document.open(); document.write(pagina); document.close();
+}
+
+const guardada = () => { try { return sessionStorage.getItem('gato-llave'); } catch { return null; } };
+async function entrar(cruda, recien) {
+  const ind = await indice(cruda); if (recien) try { sessionStorage.setItem('gato-llave', btoa(String.fromCharCode(...cruda))); } catch { /* sin memoria: la pedirá otra vez */ }
+  try { await traer(cruda, ind); } catch (e) { console.error(e); $('f').hidden = false; $('barra').hidden = true; $('tapa').style.transform = ''; aviso('No pude bajar el juego. Revisa la conexión y toca Entrar otra vez.', true); }
+}
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault(); if ($('b').disabled) return; if (!$('c').value.trim()) return $('c').focus();
+  $('b').disabled = true; aviso('El gato te huele la mano…');
+  try { const k = await llaveDe($('c').value); let ok = true; await indice(k).catch(() => { ok = false; }); if (ok) await entrar(k, true); else { aviso('Esa no es. Prueba otra vez.', true); $('c').select(); } } finally { if ($('b')) $('b').disabled = false; }
+});
+if (!globalThis.crypto?.subtle || !globalThis.DecompressionStream) { $('f').hidden = true; aviso('Este navegador no puede abrir el juego. Actualízalo o entra desde el enlace con https.', true); }
+else if (guardada()) entrar(bytes(guardada()), false).catch(() => { try { sessionStorage.removeItem('gato-llave'); } catch { /* nada */ } });      // al recargar la misma pestaña no hace falta escribirla de nuevo
+</script>
+</body>
+</html>
